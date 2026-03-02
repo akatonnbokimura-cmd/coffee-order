@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>珈琲豆ご注文表 | NPO法人手をつなぐ はこべ工房</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <h1 class="logo">
+                <i class="fa-solid fa-mug-hot"></i>
+                <span>はこべ工房 珈琲豆ご注文</span>
+            </h1>
+            <button id="cart-btn" class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count" class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>本格焙煎の香りを<br>あなたのご自宅へ。</h2>
+                <p>NPO法人手をつなぐ はこべ工房が、心を込めて焙煎した珈琲豆をお届けします。<br>
+                    特別なひとときを彩る、こだわりの一杯を見つけてください。</p>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+
+        <section class="products-section container">
+            <div class="tabs">
+                <button class="tab-btn active" data-category="straight">ストレートコーヒー</button>
+                <button class="tab-btn" data-category="blend">ブレンド</button>
+                <button class="tab-btn" data-category="drip">ドリップ</button>
+            </div>
+
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content cart-modal-content">
+                <div class="modal-header">
+                    <h2>ご注文内容</h2>
+                    <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items" class="cart-items">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>小計</span>
+                            <span id="subtotal">¥0</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>合計 (税込)</span>
+                            <span id="total-price">¥0</span>
+                        </div>
+                        <p class="cart-note">* 伊丹市内は300g以上で配達無料です。</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="checkout-btn" class="btn btn-primary" disabled>注文手続きへ進む</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Form Modal -->
+        <div id="checkout-modal" class="modal">
+            <div class="modal-content checkout-modal-content">
+                <div class="modal-header">
+                    <h2>お客様情報のご入力</h2>
+                    <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form id="order-form" class="order-form">
+                        <div class="form-group">
+                            <label for="name">お名前 <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" required placeholder="山田 太郎">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">お電話番号 <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required placeholder="090-1234-5678">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">メールアドレス <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="delivery-method">お引き渡し方法 <span class="required">*</span></label>
+                            <select id="delivery-method" name="delivery-method" required>
+                                <option value="">選択してください</option>
+                                <option value="hakobe">はこべ工房で受け取り (現金)</option>
+                                <option value="sabo">茶房で受け取り (現金)</option>
+                                <option value="delivery-cash">配達 (現金) ※伊丹市内対象</option>
+                                <option value="shipping-bank">配送 (銀行振込)</option>
+                            </select>
+                        </div>
+
+                        <div id="address-group" class="form-group hidden">
+                            <label for="address">お届け先住所 <span class="required">*</span></label>
+                            <input type="text" id="address" name="address" placeholder="兵庫県伊丹市...">
+                        </div>
+
+                        <div class="form-group datetime-group">
+                            <label>お渡し日時 <span class="required">*</span></label>
+                            <div class="datetime-inputs">
+                                <input type="date" id="date" name="date" required>
+                                <select id="time" name="time" required>
+                                    <option value="">時間を選択</option>
+                                    <option value="09:00">09:00頃</option>
+                                    <option value="10:00">10:00頃</option>
+                                    <option value="11:00">11:00頃</option>
+                                    <option value="12:00">12:00頃</option>
+                                    <option value="13:00">13:00頃</option>
+                                    <option value="14:00">14:00頃</option>
+                                    <option value="15:00">15:00頃</option>
+                                    <option value="16:00">16:00頃</option>
+                                    <option value="17:00">17:00頃</option>
+                                </select>
+                            </div>
+                            <p class="form-note">※当日お渡しのご注文は15時までにお願いいたします。</p>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="back-to-cart-btn" class="btn btn-secondary">カートに戻る</button>
+                    <button id="submit-order-btn" class="btn btn-primary" type="button">注文を確定する</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content success-modal-content text-center">
+                <div class="success-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2>ご注文ありがとうございます！</h2>
+                <p>ご注文内容を送信いたしました。<br>スタッフからのご連絡をお待ちください。</p>
+                <div id="success-details" class="success-details">
+                    <!-- Order summary will be placed here -->
+                </div>
+                <button id="close-success-btn" class="btn btn-primary mt-4">トップページへ戻る</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>NPO法人手をつなぐ はこべ工房</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 伊丹市中野東1-267-2</p>
+                <p><i class="fa-solid fa-phone"></i> 072-771-4790（平日9時〜17時）</p>
+            </div>
+            <div class="footer-notes">
+                <p>※ 全種類税込価格です。</p>
+                <p>※ 伊丹市内は300g以上で配達無料です。</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NPO法人手をつなぐ はこべ工房. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Template for Product Card -->
+    <template id="product-card-template">
+        <div class="product-card">
+            <div class="product-info">
+                <div class="product-header">
+                    <h3 class="product-name"></h3>
+                    <span class="product-price"></span>
+                </div>
+                <p class="product-desc"></p>
+                <div class="product-features">
+                    <!-- Features like yaawaraka, koku, etc -->
+                </div>
+            </div>
+            <div class="product-actions">
+                <div class="options-group roaster-group">
+                    <label>焙煎具合</label>
+                    <div class="radio-pills roast-options">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+                <div class="options-group grind-group">
+                    <label>挽き方</label>
+                    <select class="grind-select" id="grind-select-v2">
+                        <option value="paper">①ペーパー用</option>
+                        <option value="nel">②ネル用</option>
+                        <option value="espresso">③エスプレッソ用</option>
+                        <option value="siphon">④サイフォン用</option>
+                        <option value="beans">⑤豆のまま</option>
+                    </select>
+                </div>
+                <div class="options-group package-group">
+                    <label>袋詰め内容</label>
+                    <select class="package-select">
+                        <!-- Options generated by JS -->
+                    </select>
+                </div>
+                <div class="quantity-add-group">
+                    <div class="quantity-control">
+                        <button class="qty-btn minus"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" class="qty-input" value="1" min="1" max="99">
+                        <span class="qty-unit">袋</span>
+                        <button class="qty-btn plus"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="btn btn-add-cart">追加 - <span class="add-price"></span></button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>
